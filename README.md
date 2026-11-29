@@ -4,6 +4,15 @@
 
 ---
 
+## Demonstração Online (Painel Web — Modo Demo)
+
+- **Acesse o painel web online:** [https://brunopimenta67.github.io/Scarioth/](https://brunopimenta67.github.io/Scarioth/)
+
+> **Aviso sobre o link acima:** esta versão publicada no **GitHub Pages** é apenas uma **demonstração visual (Modo Demo)** com cotações e oportunidades simuladas no navegador, criada para apresentar a interface do projeto sem exigir servidor nem bancos de dados ligados na nuvem.
+> Para testar o **motor real em funcionamento** com os WebSockets públicos da Binance e da Kraken, Redis (*Hot Path*) e MongoDB Time-Series (*Cold Path*), siga as instruções da seção [6. Como Rodar Localmente](#6-como-rodar-localmente).
+
+---
+
 ## 1. Visão Geral
 
 Em mercados distribuídos como o de criptoativos, o mesmo par (ex.: `BTC/USDT`) é negociado simultaneamente em corretoras independentes. Por instantes, o menor preço de venda (*Ask*) em uma corretora pode ficar abaixo do maior preço de compra (*Bid*) na outra.
