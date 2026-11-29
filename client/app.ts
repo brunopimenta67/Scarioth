@@ -1,4 +1,9 @@
 import {
+  DEMO_MIN_SPREAD_PERCENTAGE,
+  createDemoSimulator,
+  isDemoModeEnabled,
+} from './demoMode.js';
+import {
   formatCoinName,
   formatLocalTime,
   formatPairDisplay,
@@ -60,9 +65,12 @@ const state: DashboardState = {
   monitoredPairs: [...DEFAULT_PAIRS],
 };
 
+const isDemoMode = isDemoModeEnabled();
+
 let ws: WebSocket | null = null;
 let reconnectTimer: number | null = null;
 let activeAbortController: AbortController | null = null;
+let demoHistoryStore: OpportunityRow[] = [];
 let renderedArcPairsKey = DEFAULT_PAIRS.join(',');
 let curveEntries: CurvePathEntry[] = [];
 let pulseLoopStarted = false;
@@ -91,6 +99,10 @@ function setBadgeStatus(badgeEl: HTMLElement, dotClass: string, labelText: strin
 
 function renderWsBadge(): void {
   const badge = requireElement('ws-status-badge');
+  if (isDemoMode) {
+    setBadgeStatus(badge, 'bg-neutral-200', 'Modo Demo: Simulação visual');
+    return;
+  }
   if (state.wsState === 'connected') {
     setBadgeStatus(badge, 'bg-neutral-200', 'Painel WS: Ao vivo');
   } else if (state.wsState === 'reconnecting') {
@@ -554,6 +566,22 @@ function updateFilterButtonsStyle(): void {
 async function loadHistory(replaceExisting: boolean): Promise<void> {
   if (activeAbortController) {
     activeAbortController.abort();
+    activeAbortController = null;
+  }
+
+  if (isDemoMode) {
+    const filtered = state.selectedPair
+      ? demoHistoryStore.filter((row) => row.pair === state.selectedPair)
+      : demoHistoryStore;
+    state.opportunities = mergeOpportunities(
+      filtered,
+      replaceExisting ? [] : state.opportunities,
+      state.selectedLimit,
+    );
+    state.historyError = null;
+    state.isLoadingHistory = false;
+    renderOpportunitiesTable();
+    return;
   }
 
   const controller = new AbortController();
@@ -811,11 +839,57 @@ function setupMarketGraphObserver(): void {
   });
 }
 
+function startDemoMode(): void {
+  const demoBanner = document.getElementById('demo-mode-banner');
+  if (demoBanner) {
+    demoBanner.classList.remove('hidden');
+  }
+
+  const demo = createDemoSimulator();
+  state.minSpreadPercentage = DEMO_MIN_SPREAD_PERCENTAGE;
+  demoHistoryStore = demo.createInitialOpportunities();
+  void loadHistory(true);
+
+  renderMarketGraph(demo.nextMarketSnapshot());
+
+  window.setInterval(() => {
+    renderMarketGraph(demo.nextMarketSnapshot());
+  }, 1200);
+
+  window.setInterval(() => {
+    const liveRow = demo.nextLiveOpportunity();
+    demoHistoryStore = [liveRow, ...demoHistoryStore.slice(0, 99)];
+    state.liveSessionCount += 1;
+
+    const matchesFilter =
+      !state.selectedPair || liveRow.pair === state.selectedPair;
+    if (matchesFilter) {
+      const existingWithoutFlash = state.opportunities.map((row) =>
+        row.isNew ? { ...row, isNew: false } : row,
+      );
+      state.opportunities = mergeOpportunities(
+        [liveRow],
+        existingWithoutFlash,
+        state.selectedLimit,
+      );
+      renderOpportunitiesTable();
+    } else {
+      renderKpis();
+    }
+  }, 4500);
+}
+
 function init(): void {
   bindUiEvents();
   updateFilterButtonsStyle();
   renderWsBadge();
   setupMarketGraphObserver();
+
+  if (isDemoMode) {
+    startDemoMode();
+    return;
+  }
+
   void loadHistory(true);
   connectWebSocket();
 }

@@ -304,6 +304,7 @@ describe('Scarioth HTTP API e WebSocket Broadcaster', () => {
       expect(indexRes.body).toContain('/assets/hero-owl.png');
       expect(indexRes.body).toContain('/assets/btc-coin.png');
       expect(indexRes.body).toContain('id="market-graph-stage"');
+      expect(indexRes.body).toContain('id="demo-mode-banner"');
       expect(indexRes.body).not.toContain('SCARIOTH · LIVE MARKET');
       expect(indexRes.body).not.toContain('3 pares');
       expect(indexRes.body).not.toContain('360°');
@@ -313,8 +314,8 @@ describe('Scarioth HTTP API e WebSocket Broadcaster', () => {
       expect(indexRes.body).toContain('/SCANNER');
       expect(indexRes.body).toContain('/GITHUB');
       expect(indexRes.body).not.toContain('>/HEALTH<');
-      expect(indexRes.body).toContain('href="/favicon.png"');
-      expect(indexRes.body).toContain('href="/favicon.ico"');
+      expect(indexRes.body).toContain('href="./favicon.png"');
+      expect(indexRes.body).toContain('href="./favicon.ico"');
 
       for (const pngRoute of [
         '/favicon.png',

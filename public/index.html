@@ -4,18 +4,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Scarioth — Cross-Exchange Arbitrage Scanner</title>
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" href="./favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
     />
-    <link rel="stylesheet" href="/styles.css" />
-    <script type="module" src="/app.js"></script>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.js"></script>
   </head>
   <body class="min-h-screen bg-black text-neutral-100 antialiased selection:bg-white/20 selection:text-white">
     <!-- Página 1: Hero -->
@@ -60,7 +60,7 @@
       <!-- Coruja em primeiro plano -->
       <div class="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex justify-center">
         <img
-          src="/assets/hero-owl.png"
+          src="./assets/hero-owl.png"
           alt="Scarioth Barn Owl"
           class="hero-owl-img block h-auto w-[92vw] max-h-[52vh] object-contain object-bottom sm:w-[70vw] sm:max-h-[60vh] lg:w-[66vw] lg:max-w-[1180px] lg:max-h-[64vh]"
         />
@@ -183,10 +183,10 @@
                         <span class="coin-slice" aria-hidden="true" style="--z: 5.4px"></span>
                         <span class="coin-slice" aria-hidden="true" style="--z: 6.3px"></span>
                         <div class="coin-face coin-face-front">
-                          <img src="/assets/btc-coin.png" alt="Bitcoin Scarioth" />
+                          <img src="./assets/btc-coin.png" alt="Bitcoin Scarioth" />
                         </div>
                         <div class="coin-face coin-face-back">
-                          <img src="/assets/btc-coin.png" alt="" />
+                          <img src="./assets/btc-coin.png" alt="" />
                         </div>
                       </div>
                     </div>
@@ -368,6 +368,21 @@
       <!-- Faixa Inferior: KPIs e Histórico de Oportunidades -->
       <div class="border-t border-white/10 bg-black">
         <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-10">
+          <div
+            id="demo-mode-banner"
+            class="mb-4 hidden rounded-xl border border-white/20 bg-white/5 px-4 py-3 text-xs text-neutral-200"
+          >
+            <strong class="font-semibold text-white">Modo Demonstração (Painel Web):</strong>
+            esta versão online usa cotações e oportunidades simuladas apenas para demonstrar o funcionamento visual do Scarioth. Para ver o motor real em operação com WebSockets da Binance/Kraken, Redis e MongoDB Time-Series, clone o repositório no
+            <a
+              href="https://github.com/brunopimenta67/Scarioth"
+              target="_blank"
+              rel="noreferrer"
+              class="font-medium text-white underline underline-offset-2 hover:text-neutral-300"
+            >GitHub</a>
+            e execute localmente.
+          </div>
+
           <aside class="rounded-xl border border-white/10 bg-zinc-950/80 px-4 py-3 text-xs text-neutral-300">
             <strong class="font-semibold text-white">Scanner Educacional:</strong>
             O Scarioth apenas monitora e registra oportunidades de spread entre Binance e Kraken. Ele não executa ordens reais e não considera taxas de corretagem (~0,1% por lado), latência de rede, profundidade do livro de ofertas ou slippage.
