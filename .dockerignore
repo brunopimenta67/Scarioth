@@ -1,12 +1,11 @@
 node_modules
 dist
+.next
+out
 .git
 .env
 .env.*
 coverage
 *.log
-public/app.js
-public/app.js.map
-public/styles.css
 tests
 docs

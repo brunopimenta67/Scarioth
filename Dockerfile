@@ -7,8 +7,9 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 
-COPY tsconfig.json tsconfig.client.json ./
+COPY tsconfig.json tsconfig.client.json next.config.mjs postcss.config.mjs ./
 COPY src ./src
+COPY app ./app
 COPY client ./client
 COPY public ./public
 
@@ -24,6 +25,7 @@ COPY --chown=node:node package.json package-lock.json ./
 RUN npm ci --omit=dev && npm cache clean --force
 
 COPY --chown=node:node --from=builder /app/dist ./dist
+COPY --chown=node:node --from=builder /app/out ./out
 COPY --chown=node:node --from=builder /app/public ./public
 
 USER node

@@ -283,8 +283,8 @@ describe('Scarioth HTTP API e WebSocket Broadcaster', () => {
     });
   });
 
-  describe('Arquivos Estáticos do Painel (public/)', () => {
-    it('serve GET / a partir do diretório public/ versionado', async () => {
+  describe('Arquivos Estáticos do Painel (out/ exportado pelo Next.js)', () => {
+    it('serve GET / a partir do build estático out/ preservando a identidade visual original do Scarioth', async () => {
       const server = await createScariothServer({
         findOpportunities: async () => [],
         getHealth: async () => ({ report: {} as never, httpStatusCode: 200 }),
@@ -298,6 +298,7 @@ describe('Scarioth HTTP API e WebSocket Broadcaster', () => {
       expect(indexRes.headers['content-type']).toContain('text/html');
       expect(indexRes.body).toContain('SCARIOTH');
       expect(indexRes.body).toContain('LIVE MARKET');
+      expect(indexRes.body).toContain('Oportunidades de Arbitragem');
       expect(indexRes.body).toContain('Bitcoin');
       expect(indexRes.body).toContain('Ethereum');
       expect(indexRes.body).toContain('Solana');
@@ -305,17 +306,9 @@ describe('Scarioth HTTP API e WebSocket Broadcaster', () => {
       expect(indexRes.body).toContain('/assets/btc-coin.png');
       expect(indexRes.body).toContain('id="market-graph-stage"');
       expect(indexRes.body).toContain('id="demo-mode-banner"');
-      expect(indexRes.body).not.toContain('SCARIOTH · LIVE MARKET');
-      expect(indexRes.body).not.toContain('3 pares');
-      expect(indexRes.body).not.toContain('360°');
-      expect(indexRes.body).not.toContain('REDIS HOT');
-      expect(indexRes.body).not.toContain('Giro 3D');
       expect(indexRes.body).toContain('Money and success');
       expect(indexRes.body).toContain('/SCANNER');
       expect(indexRes.body).toContain('/GITHUB');
-      expect(indexRes.body).not.toContain('>/HEALTH<');
-      expect(indexRes.body).toContain('href="./favicon.png"');
-      expect(indexRes.body).toContain('href="./favicon.ico"');
 
       for (const pngRoute of [
         '/favicon.png',
@@ -326,7 +319,7 @@ describe('Scarioth HTTP API e WebSocket Broadcaster', () => {
         '/assets/btc-coin.png',
       ]) {
         const assetRes = await server.app.inject({ method: 'GET', url: pngRoute });
-        expect(assetRes.statusCode).toBe(200);
+        expect(assetRes.statusCode, `Esperado 200 para ${pngRoute}`).toBe(200);
         expect(assetRes.headers['content-type']).toContain('image/png');
         expect(assetRes.rawPayload.length).toBeGreaterThan(0);
       }

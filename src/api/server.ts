@@ -89,7 +89,11 @@ export async function createScariothServer(
 
   await app.register(cors, { origin: true });
 
-  const publicDir = options.publicDir ?? path.resolve(process.cwd(), 'public');
+  const exportedClientDir = path.resolve(process.cwd(), 'out');
+  const defaultStaticDir = fs.existsSync(path.join(exportedClientDir, 'index.html'))
+    ? exportedClientDir
+    : path.resolve(process.cwd(), 'public');
+  const publicDir = options.publicDir ?? defaultStaticDir;
   if (fs.existsSync(publicDir)) {
     await app.register(fastifyStatic, {
       root: publicDir,

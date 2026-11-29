@@ -29,7 +29,25 @@ export function isDemoModeEnabled(ctx?: DemoModeContext): boolean {
     ctx?.protocol ?? (typeof window !== 'undefined' ? window.location.protocol : '');
   const search = ctx?.search ?? (typeof window !== 'undefined' ? window.location.search : '');
 
+  if (search) {
+    const params = new URLSearchParams(search);
+    if (params.get('demo') === '0') {
+      return false;
+    }
+    if (params.get('demo') === '1') {
+      return true;
+    }
+  }
+
   if (documentMode === 'demo') {
+    return true;
+  }
+
+  if (
+    typeof process !== 'undefined' &&
+    process.env?.NEXT_PUBLIC_SCARIOTH_DEMO === '1' &&
+    !ctx
+  ) {
     return true;
   }
 
@@ -39,13 +57,6 @@ export function isDemoModeEnabled(ctx?: DemoModeContext): boolean {
 
   if (protocol === 'file:') {
     return true;
-  }
-
-  if (search) {
-    const params = new URLSearchParams(search);
-    if (params.get('demo') === '1') {
-      return true;
-    }
   }
 
   return false;

@@ -55,7 +55,7 @@ flowchart LR
         MNG[("MongoDB Time-Series - Cold Path")]
     end
 
-    UI["Painel Web (public/: HTML5 + Tailwind + TS)"]
+    UI["Painel Web (app/ -> out/: Next.js Static + R3F WebGL + Motion)"]
 
     BIN -->|"Ticks ao vivo"| ING
     KRK -->|"Ticks ao vivo"| ING
@@ -86,7 +86,7 @@ flowchart LR
 | **Hot Path / Lock** | Redis + `ioredis` | Armazenamento de cotações atuais e lock atômico `SET NX EX`. |
 | **Cold Path** | MongoDB 7 + driver oficial `mongodb` | Coleção nativa Time-Series sem overhead de ODM (**ADR-02**). |
 | **API HTTP** | Fastify + `@fastify/cors` + `@fastify/static` | `GET /api/opportunities`, `GET /health` e arquivos do painel (**ADR-01**). |
-| **Front-end** | HTML5 + Tailwind CSS v4 + TS (`esbuild`) | Dashboard em tempo real com histórico, filtros e reconexão automática (**AUD-04**). |
+| **Front-end** | Next.js (`output: 'export'`) + React + `@react-three/fiber` + `motion/react` + Tailwind v4 | Painel quantitativo com WebGL (`InstancedMesh`), `MotionValues` zero-re-render e modo dual (**Demo** / **Motor Real**). |
 | **Logs & Testes** | Pino + Vitest | Logs JSON estruturados (**ADR-06**) + testes unitários e de integração (**ADR-05**). |
 
 Detalhes completos das decisões e especificações verificadas das exchanges estão em [`docs/ADRS.md`](docs/ADRS.md) e [`docs/SCARIOTH_OVERVIEW.md`](docs/SCARIOTH_OVERVIEW.md).
@@ -98,10 +98,11 @@ Detalhes completos das decisões e especificações verificadas das exchanges es
 ```text
 Scarioth/
 ├── .devcontainer/           # Ambiente pronto para VS Code Dev Containers / Codespaces
-├── .github/workflows/       # CI automática em Linux (Ubuntu) via GitHub Actions
-├── client/                  # Código-fonte TypeScript e CSS Tailwind do painel web
+├── .github/workflows/       # CI automática e deploy GitHub Pages via GitHub Actions
+├── app/                     # App Router Next.js (componentes React, canvas WebGL R3F e animações Motion)
+├── client/                  # Store reativo isolado, formatadores, contratos e simulador do Modo Demo
 ├── docs/                    # Documentação arquitetural, ADRs e guia Linux (docs/LINUX.md)
-├── public/                  # HTML base e assets compilados (app.js / styles.css ignorados no Git)
+├── public/                  # Ícones e direção de arte estática exportados junto ao build (out/)
 ├── scripts/                 # Scripts de setup cross-distro (setup-linux.sh)
 ├── src/
 │   ├── api/                 # Servidor Fastify, WebSocket Broadcaster e Health Check

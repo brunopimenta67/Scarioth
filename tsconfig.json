@@ -14,5 +14,5 @@
     "sourceMap": true
   },
   "include": ["src/**/*.ts"],
-  "exclude": ["node_modules", "dist", "public", "client"]
+  "exclude": ["node_modules", "dist", "public", "client", "app", "out", ".next"]
 }

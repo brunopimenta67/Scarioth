@@ -1,5 +1,9 @@
 node_modules/
 dist/
+.next/
+out/
+next-env.d.ts
+tsconfig.client.tsbuildinfo
 public/app.js
 public/app.js.map
 public/styles.css
